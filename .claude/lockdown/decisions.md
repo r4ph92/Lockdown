@@ -222,3 +222,13 @@ You give up: the second appearance of the figure. One sound that is sudden, in a
 Depends on: (a) the storage room layout, not known to me: there must be a shelf behind or beside the fuse box position, and a landing spot away from the door and the locker; (b) a small box or crate model that can be switched to a falling object; the existing large crate is too big for this; (c) falling objects can wedge characters in tight places, so the box should let the player and the guard pass through it once it has landed, or be small enough to step past.
 Cost: small. One box, one delay after the fuse box, one sound on landing.
 How to check: restore the power five times in a row (restarting each time). The box must fall every time, land in roughly the same place, and never stop the player reaching the door or the keycard locker.
+
+## D-019 | The flashlight fails twice and has to be tapped back on | ACCEPTED
+Date: 2026-12-20
+Decision: Requested directly by the user and built the same day, not a designer proposal. About two minutes after the flashlight is picked up (100 to 140 s of game time, random), it flickers for about a second and goes out. F does nothing while it is out. The player presses R: the character taps the flashlight once or twice (random) and it lights again. This happens at most twice per level, the second time about two minutes after the first fix. The first time only, the HUD shows "[R] Tap the flashlight" until it is fixed.
+Why: the user's request. The light is the player's only safety, so losing it for a moment at an unplanned time adds pressure between the scripted scares.
+Replaces: nothing. It adds to "F toggles light" and to the flashlight rules in brief.md.
+You give up: the tap is a click sound, a small camera shake and a spark of light. Since 2026-12-20 it also plays a two-handed animation (A_FP_FlashlightTap_1 or _2, one or two slaps) with a flashlight prop in the right hand that shows only during the tap; the animation overrides the whole body, so the legs freeze in the shadow for about a second. The second failure has no hint, so the player must remember R.
+Depends on: unplayed. The failure waits and retries (every 15 to 20 s) if the light is off, the player is in a locker, or a blackout is running, so it never overlaps a scripted blackout. The guard does not hear the taps.
+Cost: small. BP_LockdownCharacter (seven functions, five variables, IA_FixFlashlight on R in IMC_Lockdown) and one text line plus SetFixHint in WBP_InteractHUD.
+How to check: pick up the flashlight and wait two minutes with it on. It must flicker, die, show the hint, ignore F, and come back after R. Wait again: the second failure shows no hint. After that it must never fail again.
