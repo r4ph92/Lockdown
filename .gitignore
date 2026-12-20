@@ -12,5 +12,4 @@ Saved
 *.suo
 *.xcodeproj
 *.xcworkspace
-.mcp.json
 .claude/settings.local.json
