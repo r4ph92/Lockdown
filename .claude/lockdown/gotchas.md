@@ -2,6 +2,9 @@
 Observed in earlier sessions (dates given). Tools change: if a quirk blocks you, retest it once, and update this file when it no longer holds.
 
 ## Unreal MCP
+- Graph DSL: statements after an `(if ... (else ...))` only follow the true branch; the else path does not rejoin. Put shared follow-up in a helper function and call it at the end of both branches. An `if` with no else does rejoin. (2026-12-20)
+- BP_TerminalController's Unlock does not survive a DSL round trip (`|SetbSolved`, `MenuAnchor|Open` cannot be recreated). Hook the finale from FinaleLightsOut, which round-trips. (2026-12-20)
+- Setting bVisible or relativeLocation with set_properties on a running PIE component does not redraw it. To check a look, change the Blueprint and restart PIE. SlateInspector Screenshot shows the real game view with UMG; CaptureViewport does not. (2026-12-20)
 - New World Partition actors cannot be saved through MCP: save_actor fails and no file is written. Ask the user to press Ctrl+Shift+S in the editor, then confirm the new files with git status. Never report such actors as saved before that. (2026-12-16)
 - AssetTools.duplicate fails silently. Create the asset with BlueprintTools.create or DataAssetTools.create instead, then verify it exists. (2026-12-04)
 - set_actor_transform with only a location resets rotation. Always pass the full transform, read back afterwards. (2026-12-16)
